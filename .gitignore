@@ -1,0 +1,16 @@
+node_modules
+dist
+*.local
+.env
+.env.*
+!.env.example
+coverage
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local-only data (e.g. the firm's real contact details), never pushed
+*.local.ts
+
+# TanStack Router plugin temp files
+.tanstack

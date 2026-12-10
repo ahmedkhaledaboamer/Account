@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/brand/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>عادل آل علي للمحاماة — النظام المحاسبي</title>
+    <script>
+      // Apply theme and language before first paint to avoid a flash.
+      try {
+        const raw = localStorage.getItem('ui-preferences')
+        const state = raw ? JSON.parse(raw).state : null
+        if (state?.language === 'en') {
+          document.documentElement.lang = 'en'
+          document.documentElement.dir = 'ltr'
+          document.title = 'Aadel Al Ali Advocates — Accounting'
+        }
+        const theme = state?.theme ?? 'system'
+        const dark =
+          theme === 'dark' ||
+          ((!theme || theme === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) document.documentElement.classList.add('dark')
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
