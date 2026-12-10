@@ -265,6 +265,13 @@ The UI validates the same rules for good feedback, but only the server can guara
 10. Authentication: every endpoint requires a valid session, and the user's role decides what they may
     do. Emails are unique. Password changes require the current password.
 
+## Deploying
+
+`npm run build` produces a static single-page app in `dist/`. The host must answer every app route
+(for example `/reports/aging`) with `index.html`, or opening a link or refreshing a page gives a 404.
+`vercel.json` does this on Vercel. Files under `/assets/` are excluded, so a missing script still
+returns a real 404. On Netlify, add `public/_redirects` with `/* /index.html 200`.
+
 ## Testing
 
 ```bash
