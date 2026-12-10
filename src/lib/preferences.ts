@@ -9,7 +9,8 @@ import type { Lang } from './i18n-text'
 
 export type ThemePreference = 'light' | 'dark' | 'system'
 
-interface PreferencesState {
+export interface PreferencesState {
+  /** Light by default; dark or "system" (follow the device) only when the user picks them. */
   theme: ThemePreference
   /** UI language: Arabic (RTL, default) or English (LTR). */
   language: Lang
@@ -20,10 +21,24 @@ interface PreferencesState {
   toggleSidebar: () => void
 }
 
+/**
+ * Upgrades preferences saved by older versions. v3 added the language; v4 dropped the
+ * Arabic-Indic digits option (always Latin now); v5 made light the default. Before v5
+ * "system" was only ever the default, so it becomes light (index.html's pre-paint script
+ * applies the same rule).
+ */
+export function migratePreferences(persisted: unknown, version: number): PreferencesState {
+  const state = { ...(persisted ?? {}) } as Partial<PreferencesState> & { digits?: unknown }
+  if (version < 3) state.language = 'ar'
+  if (version < 5 && (state.theme ?? 'system') === 'system') state.theme = 'light'
+  delete state.digits
+  return state as PreferencesState
+}
+
 export const usePreferences = create<PreferencesState>()(
   persist(
     (set) => ({
-      theme: 'system',
+      theme: 'light',
       language: 'ar',
       sidebarCollapsed: false,
       setTheme: (theme) => set({ theme }),
@@ -33,14 +48,8 @@ export const usePreferences = create<PreferencesState>()(
     }),
     {
       name: 'ui-preferences', // also read by the pre-paint script in index.html
-      version: 4,
-      // v3 added the language; v4 dropped the Arabic-Indic digits option (always Latin now).
-      migrate: (persisted, version) => {
-        const state = { ...(persisted ?? {}) } as Partial<PreferencesState> & { digits?: unknown }
-        if (version < 3) state.language = 'ar'
-        delete state.digits
-        return state as PreferencesState
-      },
+      version: 5,
+      migrate: migratePreferences,
       partialize: ({ theme, language, sidebarCollapsed }) => ({
         theme,
         language,

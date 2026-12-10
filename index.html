@@ -4,23 +4,28 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/brand/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <title>عادل آل علي للمحاماة — النظام المحاسبي</title>
     <script>
       // Apply theme and language before first paint to avoid a flash.
       try {
         const raw = localStorage.getItem('ui-preferences')
-        const state = raw ? JSON.parse(raw).state : null
+        const saved = raw ? JSON.parse(raw) : null
+        const state = saved ? saved.state : null
         if (state?.language === 'en') {
           document.documentElement.lang = 'en'
           document.documentElement.dir = 'ltr'
           document.title = 'Aadel Al Ali Advocates — Accounting'
         }
-        const theme = state?.theme ?? 'system'
+        // Light unless the user chose dark (or "system" on a dark device). Before v5 "system"
+        // was just the default, so it means light (same rule as src/lib/preferences.ts).
+        let theme = state?.theme ?? 'light'
+        if (theme === 'system' && (saved?.version ?? 0) < 5) theme = 'light'
         const dark =
           theme === 'dark' ||
-          ((!theme || theme === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)
+          (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
         if (dark) document.documentElement.classList.add('dark')
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
       } catch {}
     </script>
   </head>

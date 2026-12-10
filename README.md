@@ -282,7 +282,8 @@ npm run test:run
 
 ## Accessibility and UX
 
-- Arabic (RTL) and English (LTR), light and dark themes.
+- Arabic (RTL) and English (LTR). Light theme by default; dark, or following the device, from the top
+  bar or the profile page.
 - Skip link, visible focus rings, focus moves to the page content after navigation, every page sets
   its own tab title, and breadcrumbs show where you are.
 - Keyboard: **Ctrl+K** or **/** opens search, **Ctrl+B** collapses the sidebar, **Ctrl+Enter** saves a
